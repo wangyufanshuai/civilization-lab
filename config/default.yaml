@@ -1,0 +1,21 @@
+world:
+  width: 32
+  height: 22
+  initial_population: 90
+  seed: 42
+  initial_food: 4.0
+  initial_materials: 2.0
+simulation:
+  disaster_rate: 0.035
+  resource_regen: 0.18
+  migration_pressure: 1.35
+  trade_rate: 0.38
+  conflict_rate: 0.055
+  innovation_rate: 0.045
+  belief_drift_rate: 0.10
+institutions:
+  centralization: 0.50
+  trade_openness: 0.55
+  conscription: 0.35
+  innovation_reward: 0.50
+

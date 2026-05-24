@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Civilization Lab</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="control-rail">
+        <div class="brand">
+          <div class="brand-mark">CL</div>
+          <div>
+            <h1>Civilization Lab</h1>
+            <p>Agent-based civilization simulator</p>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Scenario</span>
+          <select id="scenarioSelect"></select>
+        </label>
+
+        <label class="field">
+          <span>Seed</span>
+          <input id="seedInput" type="number" value="42" />
+        </label>
+
+        <div class="button-row">
+          <button id="startButton" class="primary">Start</button>
+          <button id="stepButton">Step 10</button>
+        </div>
+        <button id="runButton" class="wide">Run 100 Steps</button>
+        <button id="compareButton" class="wide secondary">Compare Scenarios</button>
+        <button id="chronicleButton" class="wide secondary">AI Chronicle</button>
+
+        <section class="panel compact">
+          <h2>Latest Metrics</h2>
+          <dl class="metric-list" id="metricList"></dl>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <section class="topbar">
+          <div>
+            <p class="section-label">Live Simulation</p>
+            <h2 id="runTitle">No run started</h2>
+          </div>
+          <div class="status-strip">
+            <span id="stepBadge">step 0</span>
+            <span id="populationBadge">population 0</span>
+            <span id="polityBadge">polities 0</span>
+          </div>
+        </section>
+
+        <section class="simulation-layout">
+          <div class="map-zone">
+            <div class="map-toolbar">
+              <div>
+                <h2>Civilization Map</h2>
+                <p>Color shows resource fertility; dots show agents and belief families.</p>
+              </div>
+              <div class="legend">
+                <span><i class="agent tradition"></i>tradition</span>
+                <span><i class="agent expansion"></i>expansion</span>
+                <span><i class="agent stewardship"></i>stewardship</span>
+              </div>
+            </div>
+            <div id="worldGrid" class="world-grid" aria-label="civilization map"></div>
+          </div>
+
+          <aside class="observer">
+            <section class="panel">
+              <h2>Polities</h2>
+              <div id="polityList" class="polity-list"></div>
+            </section>
+            <section class="panel">
+              <h2>Event Stream</h2>
+              <div id="eventList" class="event-list"></div>
+            </section>
+            <section class="panel detail-panel">
+              <h2>Entity Detail</h2>
+              <div id="detailPanel" class="detail-body"></div>
+            </section>
+          </aside>
+        </section>
+
+        <section class="analytics-grid">
+          <div class="panel">
+            <h2>Macro Trends</h2>
+            <canvas id="trendCanvas" width="900" height="280"></canvas>
+          </div>
+          <div class="panel">
+            <h2>Experiment Comparison</h2>
+            <div id="comparisonTable" class="comparison-table"></div>
+          </div>
+          <div class="panel chronicle-panel">
+            <h2>AI Chronicle</h2>
+            <div id="chronicleOutput" class="chronicle-output">Run a simulation, then generate a chronicle.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

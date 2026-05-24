@@ -1,0 +1,39 @@
+scenarios:
+  baseline:
+    name: Baseline Civilization
+    description: Balanced resources, moderate trade, moderate innovation.
+    overrides: {}
+  scarce_frontier:
+    name: Scarce Frontier
+    description: Lower resource regeneration and stronger migration pressure.
+    overrides:
+      simulation:
+        resource_regen: 0.10
+        migration_pressure: 1.80
+        conflict_rate: 0.075
+  open_trade:
+    name: Open Trade Network
+    description: Open institutions and fast technology diffusion.
+    overrides:
+      simulation:
+        trade_rate: 0.62
+        innovation_rate: 0.060
+      institutions:
+        trade_openness: 0.82
+        conscription: 0.22
+  militarized_states:
+    name: Militarized States
+    description: High conscription and more frequent border wars.
+    overrides:
+      simulation:
+        conflict_rate: 0.095
+      institutions:
+        conscription: 0.72
+        trade_openness: 0.35
+  rapid_diffusion:
+    name: Rapid Diffusion
+    description: Technology and beliefs spread quickly through contact networks.
+    overrides:
+      simulation:
+        innovation_rate: 0.085
+        belief_drift_rate: 0.18
